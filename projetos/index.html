@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos no ar · Mauricio Campos</title>
+<meta name="claude:search" content="Página de portfólio com os projetos de TI em que Mauricio Campos atua: cinco cards em estilo neon cyberpunk escuro. Ao clicar em um card, os outros esmaecem e abre um painel com a arquitetura, o fluxo de dados, as decisões técnicas, o stack e os números do projeto. Lembra um painel de case studies para recrutadores técnicos.">
+<meta name="description" content="Projetos no ar: arquitetura, decisões técnicas e números das entregas de TI em que Mauricio Campos atua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@500&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: case study técnico contado por quem está no time; direto, com números e decisões, sem marketing
+   IDEA: o painel 03 do perfil ganha vida: placa de circuitos com cards neon que se abrem em ficha técnica
+   PICTURE: a grade de cards igual à do perfil; o card clicado cresce em painel e os outros apagam ao fundo
+   COLOUR and TYPE: noite roxa #07040f, neon ciano/rosa/roxo, pulso lilás; Chakra Petch, JetBrains Mono, Rubik
+   LAYOUT: cabeçalho e placar, grade 3+2; painel centralizado sobre a grade; vira coluna única abaixo de 700px */
+:root{color-scheme:dark;--n0:#07040f;--n1:#120a22;--n2:#1c0f33;--ink:#f3ecff;--mut:#b6a8d6;--dim:#7d6aa6;--tr:#3a2366;
+--cy:#22e4ff;--rd:#ff2d6f;--pu:#b25cff;--li:#d6a8ff;--D:"Chakra Petch","Arial Narrow",Arial,sans-serif;--M:"JetBrains Mono",Consolas,monospace;--B:Rubik,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--n0)}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--B);overflow-x:clip;min-height:100vh;
+background:radial-gradient(70% 55% at 100% 0,#ff2d6f22,transparent 70%),radial-gradient(60% 50% at 0 100%,#22e4ff16,transparent 70%),linear-gradient(135deg,#0b0617,var(--n1) 60%,#170b2b)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px),linear-gradient(#2a1a4655 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#2a1a4655 1px,transparent 1px) 0 0/40px 40px}
+.rgb{animation:rgb 16s linear infinite}@keyframes rgb{to{filter:hue-rotate(-360deg)}}
+a{color:var(--cy)}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px) 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 12px var(--M);letter-spacing:.18em;color:var(--dim)}
+.top a{color:var(--mut);text-decoration:none;border:1px solid var(--tr);padding:10px 14px;border-radius:6px;letter-spacing:.1em}
+.top a:hover,.top a:focus-visible{color:var(--ink);border-color:var(--pu)}
+.eb{margin:40px 0 6px;font:500 14px var(--M);letter-spacing:.28em;color:var(--rd);display:flex;align-items:center;gap:12px}
+.eb::before{content:"";width:28px;height:2px;background:var(--rd);box-shadow:0 0 8px var(--rd)}
+h1{margin:0;font:700 clamp(34px,5vw,48px)/1.05 var(--D);text-wrap:balance}
+.sub{margin:10px 0 0;color:var(--mut);font-size:17px;max-width:62ch}
+.kpis{position:relative;isolation:isolate;margin:28px 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));filter:drop-shadow(0 0 6px #b25cff66)}
+.kpis::before,.kpis::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.kpis::before{background:#b25cffbb}.kpis::after{inset:1px;background:#0e0720}
+.kpis div{padding:18px 24px;border-left:1px solid #35205c}.kpis div:first-child{border:0}
+.kpis b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 var(--D);color:var(--k);text-shadow:0 0 14px var(--k)}
+.kpis span{font:500 11px var(--M);letter-spacing:.16em;color:var(--mut)}
+.hint{margin:22px 0 26px;font:500 12px var(--M);letter-spacing:.2em;color:var(--cy)}
+.hint i{font-style:normal;animation:bk 1.1s steps(1) infinite}@keyframes bk{50%{opacity:0}}
+.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:42px 22px}
+.bus{position:absolute;left:-10px;right:-10px;top:calc(50% - 1px);height:2px;background:var(--tr);overflow:hidden}
+.bus::after{content:"";position:absolute;top:-1px;height:4px;width:9%;background:var(--li);box-shadow:0 0 10px var(--li);animation:run 6s linear infinite}
+@keyframes run{from{left:-10%}to{left:100%}}
+.card{--c:var(--cy);position:relative;flex:0 1 calc((100% - 44px)/3);min-height:280px;padding:20px;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;
+display:flex;flex-direction:column;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--c) 55%,transparent));transition:opacity .45s,filter .45s,transform .45s}
+.card::before,.card::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.card::before{background:var(--c)}
+.card::after{inset:1.5px;background:var(--n1)}
+.card:hover,.card:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 0 14px var(--c));outline:0}
+.chip{align-self:flex-start;font:500 10px var(--M);letter-spacing:.2em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:4px;padding:4px 9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.live{font:500 10px var(--M);letter-spacing:.2em;color:var(--dim);display:flex;align-items:center;gap:8px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:led 2.4s steps(1) infinite}
+@keyframes led{40%{opacity:.25}55%{opacity:1}80%{opacity:.4}}
+.card h2{margin:14px 0 6px;font:700 23px/1.15 var(--D)}
+.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
+.gain{margin-top:auto;padding-top:14px;border-top:1px dashed #34205a;display:flex;align-items:center;gap:12px}
+.gain b{flex:none;font:700 32px/1 var(--D);color:var(--c);text-shadow:0 0 12px var(--c);white-space:nowrap}
+.gain span{font-size:14px;line-height:1.3;color:#e9e0fa}
+.foot{margin-top:12px;display:flex;justify-content:space-between;gap:8px;font:500 10px var(--M);letter-spacing:.16em}
+.foot span:first-child{color:var(--c)}.foot span:last-child{color:var(--ink);white-space:nowrap}
+.grid.has-open .card:not(.on){opacity:.16;filter:grayscale(.85) blur(1.5px);transform:scale(.97)}
+.note{margin-top:34px;text-align:right;font:500 11px var(--M);letter-spacing:.06em;color:var(--dim)}
+
+/* painel aberto */
+.veil{position:fixed;inset:0;z-index:10;background:#07040fb3;backdrop-filter:blur(2px);opacity:0;transition:opacity .35s}
+.veil.show{opacity:1}
+.sheet{--c:var(--cy);position:fixed;z-index:11;inset:max(3vh,16px) 0 auto;margin:0 auto;width:min(1000px,calc(100% - 32px));isolation:isolate;transform-origin:0 0;
+filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 50%,transparent))}
+.sheet::before,.sheet::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+.sheet::before{background:var(--c)}.sheet::after{inset:1.5px;background:var(--n1)}
+.sheet:focus{outline:0}
+.in{max-height:calc(100vh - max(6vh,32px));overflow:auto;overscroll-behavior:contain;padding:clamp(20px,3.4vw,40px);scrollbar-color:var(--tr) transparent}
+.sheet .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sheet .bar .sp{flex:1}
+.btn{font:500 12px var(--M);letter-spacing:.12em;color:var(--mut);background:#0e0720;border:1px solid var(--tr);border-radius:6px;min-width:44px;min-height:44px;padding:0 12px;cursor:pointer}
+.btn:hover,.btn:focus-visible{color:var(--ink);border-color:var(--c);outline:0}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin:18px 0 26px}
+.hd h2{margin:0;font:700 clamp(30px,4.4vw,44px)/1.05 var(--D);text-wrap:balance}
+.hd p{margin:10px 0 0;color:var(--mut);font-size:17px;max-width:60ch}
+.big{text-align:right;border-left:1px dashed #34205a;padding-left:22px}
+.big b{display:block;font:700 clamp(36px,5vw,54px)/1 var(--D);color:var(--c);text-shadow:0 0 16px var(--c);white-space:nowrap}
+.big span{display:block;max-width:22ch;margin-left:auto;font-size:14px;color:#e9e0fa;line-height:1.35}
+.sec{margin-top:26px}
+.sec h3{margin:0 0 12px;font:500 12px var(--M);letter-spacing:.22em;color:var(--c)}
+.sec p{margin:0;max-width:70ch}
+.flow{list-style:none;margin:0;padding:6px 0;display:flex;flex-wrap:wrap;gap:12px 34px;position:relative}
+.flow li{position:relative;padding:10px 14px;background:#0e0720;border:1px solid var(--tr);border-radius:6px;min-width:120px;flex:1 1 140px}
+.flow li b{display:block;font:700 15px/1.2 var(--D)}
+.flow li span{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:3px}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-34px;width:34px;height:2px;background:linear-gradient(90deg,var(--tr),var(--li),var(--tr));background-size:300% 100%;animation:flow 1.6s linear infinite}
+@keyframes flow{from{background-position:100% 0}to{background-position:0 0}}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px}
+.dec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dec li{padding:14px 16px;border:1px solid var(--tr);border-left:2px solid var(--c);background:#0e072099;border-radius:0 6px 6px 0}
+.dec b{display:block;font:700 16px/1.25 var(--D);margin-bottom:4px}
+.dec span{font-size:14.5px;color:#d9cdf2;line-height:1.5}
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nums li{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px dashed #34205a}
+.nums b{flex:none;font:700 22px var(--D);color:var(--c);white-space:nowrap;min-width:4.5ch}
+.nums span{font-size:14px;color:#d9cdf2;line-height:1.35}
+.stk{display:flex;flex-wrap:wrap;gap:8px}
+.stk span{font:500 11px var(--M);letter-spacing:.12em;color:var(--ink);border:1px solid var(--tr);background:#0e0720;padding:6px 10px;border-radius:4px}
+.role{margin-top:26px;padding:14px 16px;border:1px dashed var(--tr);font-size:14.5px;color:var(--mut)}
+.role b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.card{flex-basis:calc((100% - 22px)/2)}.bus{display:none}.dec{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}
+.flow{flex-direction:column;gap:22px}.flow li{flex:none}
+.flow li:not(:last-child)::after{top:auto;bottom:-22px;right:auto;left:24px;width:2px;height:22px;background:linear-gradient(180deg,var(--tr),var(--li),var(--tr));background-size:100% 300%}}
+@media(max-width:600px){.card{flex-basis:100%;min-height:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border:0}
+.kpis div{padding:14px 16px}.hd{grid-template-columns:minmax(0,1fr)}.big{text-align:left;border:0;padding:0}.big span{margin:0}
+.sheet{inset:0;width:100%;filter:none}.sheet::before,.sheet::after{clip-path:none}.sheet::after{inset:0 0 0 0;border-top:2px solid var(--c)}.in{height:100vh;max-height:none}
+.btn .t{display:none}.sheet .bar{flex-wrap:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top rgb"><span>APRESENTAÇÃO · SETOR 03/05</span><a href="https://github.com/MauricioRCampos">← PERFIL NO GITHUB</a></div>
+  <p class="eb rgb">03 — APRESENTAÇÃO</p>
+  <h1>Projetos no ar</h1>
+  <p class="sub">Entregas da equipe de TI da Copapel em que eu atuo. Clique em um projeto para ver como ele funciona por dentro: arquitetura, fluxo de dados e as decisões técnicas que fizeram diferença.</p>
+  <div class="kpis rgb" id="kpis"></div>
+  <p class="hint rgb"><i>▸</i> CLIQUE EM UM PROJETO PARA ABRIR A FICHA TÉCNICA</p>
+  <div class="grid" id="grid"><div class="bus rgb" aria-hidden="true"></div></div>
+  <p class="note">* medido em dez/2026 · “por semana” = 7 dias de execuções no n8n · projetos da equipe, código privado</p>
+</div>
+<div class="veil" id="veil" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1" hidden></section>
+
+<script>
+{
+const KPIS=[["770+","VERSÕES PUBLICADAS","#22e4ff"],["33","AUTOMAÇÕES ATIVAS","#ff2d6f"],["11,8 mil","EXECUÇÕES POR SEMANA","#b25cff"],["10","ÁREAS ATENDIDAS","#22e4ff"]];
+/*DATA*/
+const P=[
+{id:"hub",c:"#22e4ff",area:"COMERCIAL",name:"Hub do vendedor",tags:"REACT · KOTLIN · SAP",
+ short:"Clientes, pedidos, agenda, rotas e catálogo num só app, na web e no Android, gravando direto no SAP.",
+ num:"5 min",unit:"no máximo até o vendedor ver pedido e NF novos",
+ pitch:"Clientes, pedidos, agenda, rotas e catálogo num só lugar, na web, como PWA e no Android, lendo e gravando no SAP.",
+ problem:"O vendedor pulava entre várias telas e relatórios, e parte delas lia uma réplica do ERP que atrasava de 10 minutos a 1 hora. Com frequência ele achava que o pedido não tinha entrado e ligava para o interno conferir.",
+ flow:[["SAP / HANA","consulta direta para pedidos e NFs; réplica Postgres para o que tolera atraso"],["n8n + RabbitMQ","polling de documentos novos; gravações no ERP por RPC com correlationId"],["API do Hub","Node.js e SQL à mão; cache Redis com TTL e stale-while-revalidate"],["Redis pub/sub + SSE","avisos chegam ao navegador pelas 2 réplicas; polling se o SSE cair"],["Web, PWA e Android","React; Android com SQLite e fila offline"]],
+ dec:[["Fonte certa para cada dado","Pedidos e NFs vêm sempre da consulta direta ao HANA. A réplica Postgres, com até 1 h de atraso, fica para dados que toleram isso. Foi essa troca que acabou com o “meu pedido sumiu”."],
+  ["Sync por baldes de hash","O Android não depende de “alterado desde”: o servidor divide a carteira em 64 baldes por hash FNV-1a e o app baixa só os baldes que mudaram, cobrindo inclusão, alteração e exclusão sem tombstones."],
+  ["Offline sem duplicar no ERP","Escritas feitas sem sinal vão para uma fila local (outbox) com Idempotency-Key; reenviar não cria pedido em dobro no SAP."],
+  ["Circuit breaker nas consultas","Abre após 3 falhas seguidas e desvia para um caminho alternativo. Nasceu de um incidente com cerca de 12 mil chamadas perdidas."],
+  ["Cache para a consulta mais pesada","O mapa da carteira (~60 MB, consulta de 8 a 25 s) usa stale-while-revalidate com single-flight: 5 min fresco, e até 36 h servindo a versão anterior enquanto atualiza."],
+  ["Deploy sem janela","semantic-release versiona, a imagem vai para o registry e as 2 réplicas são trocadas uma de cada vez, com health check."]],
+ nums:[["430+","versões publicadas de front e API"],["~350","rotas na API"],["580","arquivos de teste, unitários e e2e"],["2","réplicas atrás do gateway nginx"]],
+ stack:["TypeScript","Node.js","React 19","TanStack Query","PostgreSQL","Redis","RabbitMQ","SAP HANA","n8n","Kotlin","Leaflet","OpenTelemetry","Docker"],
+ role:"Projeto grande, com cerca de 8 pessoas no código. Atuo na web e na API, principalmente no e-mail integrado, na agenda e nos chamados de TI."},
+{id:"apps",c:"#ff2d6f",area:"TODAS AS ÁREAS",name:"Apps por área",tags:"NODE · PYTHON · SAP",
+ short:"Painéis que mostram só o que não fechou, no lugar de planilha e conferência manual.",
+ num:"190+",unit:"apps internos em catálogo, em 10 áreas",
+ pitch:"Uma plataforma de apps internos por área, cada um feito para mostrar só o que não fechou, no lugar de planilha e conferência manual.",
+ problem:"Cada área controlava pendências em planilhas alimentadas à mão a partir de relatórios do ERP. E criar uma ferramenta nova significava montar infraestrutura, deploy e login do zero.",
+ flow:[["Catálogo (manifesto)","slug, título, ACL, porta, healthcheck e fixture de teste de cada app"],["nginx + auth_request","sessão da intranet e ACL central por pessoa × app"],["Serviços Node","http nativo, um processo por app sob supervisord"],["Proxy de consultas","ERP só leitura: só SELECT, cache de 7 dias, fila serial"],["PostgreSQL","um schema por app"]],
+ dec:[["Dois contêineres por área, não um por app","nginx e todos os serviços sob supervisord num contêiner, Postgres com um schema por app no outro: 190+ apps sem 190 deploys."],
+  ["App novo em um comando","Um scaffold gera a pasta, o serviço, os blocos no nginx, supervisord, Dockerfile e compose, a linha no catálogo e os testes. Um teste de instalação funciona como checklist executável."],
+  ["ERP só leitura, por construção","As consultas passam por um proxy que recusa qualquer comando que não seja SELECT, guarda cache por corpo da requisição e enfileira para não pesar no banco do ERP."],
+  ["Núcleo comum com manifesto de hash","O núcleo é copiado para cada área com manifesto sha256; uma ferramenta de diff mostra se a mudança veio do núcleo ou da área, e correções são portadas nos dois sentidos."],
+  ["Segredos declarados, não copiados","O CI recebe só os nomes das variáveis, tirados do .env.example, e trava o pipeline se faltar valor no cofre de segredos."],
+  ["Acesso mínimo por padrão","Todo app nasce liberado só para a diretoria; a área ganha acesso pela ACL central."]],
+ nums:[["192","apps no catálogo"],["10","áreas, cada uma com seu ambiente"],["147","arquivos de teste no repositório central"],["7,6 mil","commits nos 15 repositórios"]],
+ stack:["Node.js","JavaScript","Python","PostgreSQL","nginx","supervisord","SAP HANA","Docker","Portainer","GitHub Actions","Jenkins"],
+ role:"Plataforma mantida pela equipe de TI; eu atuo em apps e integrações dentro dela."},
+{id:"kanban",c:"#b25cff",area:"INOVAÇÃO",name:"Kanban de demandas",tags:"N8N · POSTGRES · SLACK",
+ short:"Formulários viram cards sozinhos; ao concluir, o processo avança e quem pediu é avisado.",
+ num:"1 clique",unit:"fecha o card, avança o processo e avisa quem pediu",
+ pitch:"Pedidos abertos por formulário viram cards sozinhos. Quando o card chega em Concluído, o processo formal avança e quem pediu recebe o aviso no Slack.",
+ problem:"As demandas entravam por formulário num sistema de processos (BPM), mas o time trabalhava em outro lugar. Era preciso copiar o pedido para o quadro e, no fim, voltar ao BPM para registrar, anexar e avançar a atividade à mão.",
+ flow:[["Formulário no BPM","dispara um webhook no n8n"],["n8n","lê o formulário e faz upsert do card no Postgres"],["Kanban","11 colunas, cronômetro e prazo renegociável"],["Concluído","o navegador chama o fluxo de finalização (35 nós)"],["BPM + Slack","grava, anexa e avança a atividade via SOAP; DM com botões para quem pediu"]],
+ dec:[["Um card por pedido, sempre","Upsert com ON CONFLICT pelo id do processo; xmax = 0 distingue criação de atualização e devolve 201 ou 200, e cada mudança incrementa a versão."],
+  ["Finalização idempotente","Cada conclusão leva um evento_id e, antes de escrever, o fluxo confere se o processo ainda está parado na atividade de espera: reenviar não grava duas vezes. Anexos são deduplicados por marcador."],
+  ["Contrato de erro simples","O webhook responde 200 ou 400 antes de processar. 400 não é reenviado; erro de rede é reenviado com o mesmo id, em 2 tentativas espaçadas de 15 s."],
+  ["Sem preflight de CORS","O navegador envia o corpo como text/plain, o que evita o preflight sem abrir o CORS do n8n."],
+  ["Prazo com controle de concorrência","Renegociar prazo roda em transação e devolve 409 quando há conflito."],
+  ["Erros à vista do time","Um fluxo central de erros grava numa tabela que alimenta o Slack e uma aba de Erros dentro do próprio Kanban."]],
+ nums:[["11","colunas no quadro, com cronômetro"],["35","nós no fluxo de finalização"],["12","fluxos no n8n ligados ao Kanban"],["0","dependências externas no serviço do quadro"]],
+ stack:["n8n","PostgreSQL","Node.js","JavaScript","SOAP","Slack Block Kit"],
+ role:"Fluxos e quadro mantidos pela equipe de TI; atuo na sustentação e evolução das automações."},
+{id:"email",c:"#22e4ff",area:"COMERCIAL",name:"Caixas de e-mail",tags:"TYPESCRIPT · IMAP · SMTP",
+ short:"O gestor delega as caixas comerciais compartilhadas, com webmail dentro do Hub.",
+ num:"22",unit:"caixas comerciais delegadas pelo gestor",
+ pitch:"O gestor delega as caixas comerciais compartilhadas aos vendedores, e cada um lê, responde e agenda envios num webmail dentro do Hub, sem nunca ver a senha.",
+ problem:"Caixas comerciais compartilhadas tinham senha circulando entre pessoas, sem registro de quem acessou ou respondeu o quê. Trocar o responsável por uma carteira significava trocar a senha e reconfigurar o cliente de e-mail de todo mundo.",
+ flow:[["Gestor","delega a caixa a um vendedor elegível, pela regra do cadastro do ERP"],["Serviço de delegação","credenciais cifradas e histórico de cada ação"],["Hub","espelha as caixas do vendedor, sincronizando a cada minuto"],["IMAP / SMTP","leitura na hora, IDLE para novidades, envio agendado em fila"],["Webmail no Hub","conversas, anexos, regras e resposta automática"]],
+ dec:[["Senha nunca na tela","AES-256-GCM com IV aleatório, tag de autenticação e versão do formato; a chave vem do ambiente e é obrigatória em produção. Ver a senha é uma permissão à parte, e fica auditado."],
+  ["Fila no Postgres com SKIP LOCKED","Envio agendado e “desfazer envio” (10 s) rodam numa fila no próprio Postgres com FOR UPDATE SKIP LOCKED: duas réplicas consomem sem pegar o mesmo e-mail, sem precisar de broker."],
+  ["IDLE só para quem está olhando","Com a tela aberta (SSE), uma conexão IMAP em IDLE por caixa vigia a Entrada, compartilhada entre abas. Comandos usam outra conexão, porque o IDLE ocupa a que está ouvindo."],
+  ["Trava contra desvinculação em massa","Uma varredura a cada 10 min tira as caixas de quem perdeu a elegibilidade, mas aborta se mais de 30% dos vínculos sairiam de uma vez: protege contra um cadastro de origem quebrado."],
+  ["Convivendo com o anti-força-bruta","O servidor de e-mail bloqueia o IP após senha recusada. Por isso: uma única tentativa de login por pedido, caixa travada após recusa e limites de 5 tentativas por pessoa e 12 no total a cada 15 min."],
+  ["ManageSieve escrito do zero","Regras e resposta automática falam ManageSieve (RFC 5804). Sem biblioteca mantida para Node, o cliente do protocolo foi escrito do zero."]],
+ nums:[["22","caixas comerciais delegadas"],["455","testes automatizados no serviço e no módulo do Hub"],["~20","tipos de ação registrados na auditoria"],["10 s","de janela para desfazer um envio"]],
+ stack:["TypeScript","Node.js 22","imapflow","nodemailer","mailparser","PostgreSQL","Redis","zod","React","Docker"],
+ role:"O projeto em que mais atuei: a maior parte do serviço de delegação e do módulo de e-mail do Hub, da API à tela, é minha."},
+{id:"alertas",c:"#ff2d6f",area:"TI",name:"Alertas com IA",tags:"N8N · SLACK · CLAUDE",
+ short:"Falha vira alerta no Slack com contexto e botões de triagem; ao resolver, a IA resume a causa.",
+ num:"2 min",unit:"entre checagens de saúde dos serviços",
+ pitch:"Quando um pipeline de deploy ou uma integração falha, vira um alerta no Slack com contexto e botões de triagem. Quando alguém resolve, a IA compara a falha com a correção e resume a causa em três linhas.",
+ problem:"Falhas de CI e de integrações apareciam espalhadas entre e-mails, logs e avisos de colegas, sem dono claro, sem saber se alguém já estava olhando e sem registro do que foi feito para resolver.",
+ flow:[["Checagens a cada 2 min","pipelines vermelhos da última meia hora e sondas de disponibilidade"],["Dedupe e estado","uma chave por falha numa tabela Postgres: dono, resolvido, contornado"],["Slack (Block Kit)","alerta com Atribuir, Resolvido, Contornado e Erro de teste"],["Webhook de interação","assinatura HMAC-SHA256 validada; só o dono fecha"],["Resumo com Claude","log da falha × primeiro verde + diff → causa, correção, atenção"]],
+ dec:[["Estado com UPDATE condicional","O incidente vive numa tabela Postgres; cada clique é um UPDATE com condição (ainda aberto, ainda do mesmo dono), o que resolve cliques simultâneos sem lock explícito."],
+  ["Interação assinada","O webhook de interatividade valida a assinatura HMAC-SHA256 do Slack, com janela de 300 s contra replay, e responde 403 quando não bate."],
+  ["A IA lê a correção, não só o erro","Ao marcar como resolvido, o fluxo pega o log da mesma etapa no pipeline que falhou e no primeiro verde seguinte, mais o diff entre eles (até 300 mil caracteres, sem lockfiles), e pede no máximo 3 linhas: causa, correção e atenção."],
+  ["Sonda com máquina de estado","Só avisa “caiu” após 2 falhas seguidas e avisa “voltou” com a duração. Falhas são classificadas: erro de negócio é ignorado, gravação incerta avisa, e infraestrutura avisa com 60 min de silêncio."],
+  ["Quem vigia o vigia","Um serviço separado em Python, só com a biblioteca padrão, checa o próprio n8n a cada 5 min, guarda estado com escrita atômica e aciona a redundância quando ele cai."],
+  ["Modelo pequeno, saída curta","Um modelo Haiku com até 2 tentativas; antes de gravar a análise, o fluxo confere de novo se o alerta continua resolvido."]],
+ nums:[["2 min","entre checagens de CI e disponibilidade"],["132","eventos tratados pelo bot em 7 dias"],["4","botões de triagem em cada alerta"],["3","linhas no resumo da IA: causa, correção, atenção"]],
+ stack:["n8n","Slack Block Kit","PostgreSQL","Claude (Haiku)","GitHub API","Python","Docker"],
+ role:"Fluxos mantidos pela equipe de TI no n8n; atuo na evolução dos alertas e da triagem."}
+];
+/*/DATA*/
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById("grid"),sheet=document.getElementById("sheet"),veil=document.getElementById("veil");
+document.getElementById("kpis").innerHTML=KPIS.map(([n,l,c])=>`<div style="--k:${c}"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+grid.insertAdjacentHTML("beforeend",P.map(p=>`<button class="card rgb" id="c-${p.id}" data-id="${p.id}" style="--c:${p.c}" aria-haspopup="dialog">
+ <span class="row"><span class="chip">${esc(p.area)}</span><span class="live">NO AR</span></span>
+ <h2>${esc(p.name)}</h2><p>${esc(p.short)}</p>
+ <span class="gain"><b>${esc(p.num)}</b><span>${esc(p.unit)}</span></span>
+ <span class="foot"><span>${esc(p.tags)}</span><span>ABRIR ↗</span></span></button>`).join(""));
+
+let cur=null,last=null;
+// history pode ser recusado em molduras isoladas (sandbox); o painel funciona sem ele
+const setHash=h=>{try{history.replaceState(null,"",h||location.pathname+location.search);}catch(e){}};
+// dentro de uma moldura (prévia), o link do topo fecha a moldura em vez de navegar
+if(window.parent!==window) document.querySelector(".top a").addEventListener("click",e=>{e.preventDefault();try{parent.postMessage("pj-close","*");}catch(x){}});
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function body(p){
+ return `<div class="in"><div class="bar"><span class="chip">${esc(p.area)}</span><span class="live">NO AR</span><span class="sp"></span>
+  <button class="btn" data-go="-1" aria-label="Projeto anterior">←</button><button class="btn" data-go="1" aria-label="Próximo projeto">→</button>
+  <button class="btn" data-close aria-label="Fechar"><span class="t">FECHAR </span>✕</button></div>
+ <div class="hd"><div><h2 id="dTitle">${esc(p.name)}</h2><p>${esc(p.pitch)}</p></div>
+  <div class="big"><b>${esc(p.num)}</b><span>${esc(p.unit)}</span></div></div>
+ <div class="sec"><h3>O PROBLEMA</h3><p>${esc(p.problem)}</p></div>
+ <div class="sec"><h3>COMO FUNCIONA</h3><ol class="flow">${p.flow.map(([k,s])=>`<li><b>${esc(k)}</b><span>${esc(s)}</span></li>`).join("")}</ol></div>
+ <div class="sec"><h3>DECISÕES TÉCNICAS</h3><ul class="dec">${p.dec.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ul></div>
+ <div class="two sec"><div><h3>NÚMEROS</h3><ul class="nums">${p.nums.map(([n,l])=>`<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join("")}</ul></div>
+  <div><h3>STACK</h3><div class="stk">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div></div>
+ <p class="role"><b>Equipe e meu papel.</b> ${esc(p.role)}</p></div>`;
+}
+function open(id,from){
+ const i=P.findIndex(p=>p.id===id); if(i<0) return;
+ const p=P[i], card=document.getElementById("c-"+id), was=cur;
+ cur=i; if(!was&&was!==0) last=from||card;
+ grid.classList.add("has-open"); grid.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",c===card));
+ sheet.style.setProperty("--c",p.c); sheet.innerHTML=body(p); sheet.hidden=false; veil.hidden=false;
+ requestAnimationFrame(()=>veil.classList.add("show"));
+ document.body.style.overflow="hidden";
+ if(location.hash!=="#"+id) setHash("#"+id);
+ if(!reduce&&(was===null)){
+  const a=card.getBoundingClientRect(),b=sheet.getBoundingClientRect();
+  sheet.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:.4},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});
+  sheet.querySelectorAll(".hd,.sec,.role").forEach((e,k)=>e.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:380,delay:200+k*60,fill:"backwards",easing:"ease-out"}));
+ }
+ sheet.focus({preventScroll:true});
+}
+function close(){
+ if(cur===null) return;
+ const card=document.getElementById("c-"+P[cur].id); cur=null;
+ grid.classList.remove("has-open"); grid.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));
+ veil.classList.remove("show"); sheet.hidden=true; veil.hidden=true; document.body.style.overflow="";
+ setHash("");
+ (last||card).focus({preventScroll:true}); last=null;
+}
+grid.addEventListener("click",e=>{const c=e.target.closest(".card"); if(c) open(c.dataset.id,c);});
+veil.addEventListener("click",close);
+sheet.addEventListener("click",e=>{
+ if(e.target.closest("[data-close]")) close();
+ const g=e.target.closest("[data-go]"); if(g) open(P[(cur+Number(g.dataset.go)+P.length)%P.length].id);
+});
+document.addEventListener("keydown",e=>{
+ if(cur===null) return;
+ if(e.key==="Escape"){e.preventDefault();close();}
+ else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){open(P[(cur+(e.key==="ArrowRight"?1:-1)+P.length)%P.length].id);}
+ else if(e.key==="Tab"){const f=[...sheet.querySelectorAll("button")]; if(!f.length) return;
+  if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===sheet)){e.preventDefault();f.at(-1).focus();}
+  else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}
+});
+const route=()=>{const id=location.hash.slice(1); if(P.some(p=>p.id===id)) open(id); else close();};
+addEventListener("hashchange",route); route();
+}
+</script>
+</body>
+</html>
